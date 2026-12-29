@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerTrack - Job Application Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">CareerTrack</h2>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">Dashboard</a>
+            <a href="#applications" class="nav-link">My Applications</a>
+            <a href="#interviews" class="nav-link">Interviews</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>CareerTrack v1.0</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p>Manage and track your job applications.</p>
+            </div>
+
+            <button class="primary-btn" id="addApplicationBtn">
+                + Add Application
+            </button>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard">
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <p>Total Applications</p>
+                    <h2 id="totalApplications">0</h2>
+                    <span>All applications</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Interviews</p>
+                    <h2 id="totalInterviews">0</h2>
+                    <span>Interview stage</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Selected</p>
+                    <h2 id="totalSelected">0</h2>
+                    <span>Successful applications</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Rejected</p>
+                    <h2 id="totalRejected">0</h2>
+                    <span>Unsuccessful applications</span>
+                </div>
+
+            </div>
+
+            <div class="content-card">
+
+                <div class="section-header">
+                    <h2>Recent Applications</h2>
+                    <a href="#applications" id="viewAllBtn">View All</a>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Job Role</th>
+                                <th>Date Applied</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentApplications">
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Applications Section -->
+        <section id="applications" class="content-card">
+
+            <div class="section-header">
+                <h2>My Applications</h2>
+            </div>
+
+            <div class="filter-container">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search company or job title..."
+                >
+
+                <select id="statusFilter">
+                    <option value="All">All Status</option>
+                    <option value="Applied">Applied</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Selected">Selected</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Job Role</th>
+                            <th>Location</th>
+                            <th>Date Applied</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="applicationList">
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Interviews Section -->
+        <section id="interviews" class="content-card">
+
+            <div class="section-header">
+                <h2>Upcoming Interviews</h2>
+            </div>
+
+            <div id="interviewList"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Add/Edit Application Modal -->
+<div class="modal" id="applicationModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Add Application</h2>
+            <button id="closeModalBtn" class="close-btn">&times;</button>
+        </div>
+
+        <form id="applicationForm">
+
+            <input type="hidden" id="applicationId">
+
+            <label>Company Name</label>
+            <input type="text" id="company" required>
+
+            <label>Job Title</label>
+            <input type="text" id="jobTitle" required>
+
+            <label>Location</label>
+            <input type="text" id="location" required>
+
+            <label>Job Type</label>
+            <select id="jobType" required>
+                <option value="Full Time">Full Time</option>
+                <option value="Part Time">Part Time</option>
+                <option value="Internship">Internship</option>
+                <option value="Remote">Remote</option>
+            </select>
+
+            <label>Salary</label>
+            <input type="text" id="salary" placeholder="Example: 4 LPA">
+
+            <label>Date Applied</label>
+            <input type="date" id="dateApplied" required>
+
+            <label>Application Status</label>
+            <select id="status" required>
+                <option value="Applied">Applied</option>
+                <option value="Interview">Interview</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+
+            <label>Interview Date (Optional)</label>
+            <input type="date" id="interviewDate">
+
+            <label>Job Description</label>
+            <textarea id="description" rows="3"></textarea>
+
+            <button type="submit" class="primary-btn submit-btn">
+                Save Application
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="storage.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
